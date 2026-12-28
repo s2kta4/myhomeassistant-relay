@@ -1,47 +1,75 @@
-# MyHomeAssistant.top — Relay for Home Assistant
+# MyHomeAssistant.top Relay
 
-![My Home Assistant Relay: your home, wherever you are. Dashboard shown with sample data.](assets/social-relay.png)
+Check the temperature, switch off a lamp or run a script from a private dashboard in your browser. Choose what to share in Home Assistant. Relay works behind CGNAT without port forwarding, a VPN or YAML.
 
-**MyHomeAssistant.top** brings selected Home Assistant readings and everyday controls together in your private Relay dashboard.
+**Five entities free, with no time limit or credit card.** [Start free](https://myhomeassistant.top/relay) · [Setup guide](https://myhomeassistant.top/relay-guide#hacs-integration)
 
-- **Easy setup:** choose entities using Home Assistant’s picker.
-- **No port forwarding for Relay:** your Home Assistant connects using outbound HTTPS.
-- **Try Relay free:** start with the free plan and explore paid options for larger dashboards.
-- **Your choice of controls:** you decide what to share; sensitive controls need explicit approval.
+![Free Relay dashboard with three sensor charts and two light switches. Sample data.](https://raw.githubusercontent.com/s2kta4/myhomeassistant-relay/main/assets/dashboard.png)
 
-[Explore MyHomeAssistant.top Relay →](https://myhomeassistant.top/relay) · [View the setup guide →](https://myhomeassistant.top/relay-guide)
+[See the phone layout](https://raw.githubusercontent.com/s2kta4/myhomeassistant-relay/main/assets/mobile.png)
 
-## Requirements
+## From tap to confirmation
 
-- Home Assistant 2026.9.0 or newer and internet access.
-- An account and Relay connection at myhomeassistant.top. Plan limits and current options are shown in your account.
-- HACS, if installing with HACS.
+![The reading lamp stays on while the request is pending, then shows Off when Home Assistant confirms it. Sample data.](https://raw.githubusercontent.com/s2kta4/myhomeassistant-relay/main/assets/lamp.gif)
 
-## Installation
+The dashboard waits for Home Assistant to report the new state. This demo shortens the wait. On Free, Home Assistant checks for requests once a minute.
 
-The integration has been accepted into the default HACS catalog. It may take up to 8 hours after approval to appear in search:
+## Before you install
 
-1. In Home Assistant, open **HACS** and search for **My Home Assistant Relay**.
-2. Download it, then restart Home Assistant.
-3. Open **Settings → Devices & services → Add integration** and select **My Home Assistant Relay**.
+You'll need Home Assistant **2026.9 or later**, internet access and a [Relay account](https://myhomeassistant.top/relay). In Relay settings, open **Advanced → Connection token** and copy your token. If you don't have one yet, save an entity selection there first.
 
-If you can't find it yet, you can add it as a custom repository: in **HACS**, open the three-dot menu, choose **Custom repositories**, add `https://github.com/s2kta4/myhomeassistant-relay`, select **Integration**, and choose **Add**. Then follow the steps above.
+<!-- ha-marketplace:exclude-start -->
 
-For manual installation and the full setup guide, see the [Relay guide](https://myhomeassistant.top/relay-guide).
+## Install My Home Assistant Relay
 
-## Set up the entity picker
+- **2026.11 or later** — Open **Settings → Marketplace**, search for **My Home Assistant Relay** and select **Install**. Restart if prompted.
+- **2026.9 or 2026.10** — Open **HACS**, search for **My Home Assistant Relay**, download it and restart Home Assistant.
 
-1. In your myhomeassistant.top account, open your Relay setup and create or copy its private connection key.
-2. In the integration setup, select **Choose entities in this integration**, then paste the key.
-3. Select the entities you want to share within your plan's limit and finish setup.
-4. Open your Relay dashboard to see selected states and the supported controls. You can later change the selection in the integration's options.
+[Custom repository and manual ZIP instructions](https://myhomeassistant.top/relay-guide#hacs-integration)
 
-Keep the connection key private. Use only one Relay client for each connection: don't run the automatic integration and a Relay YAML package or UI automation for the same connection at the same time. The separate **Use a UI automation** option installs a helper action for the generated UI automation; it is not needed for the automatic entity picker.
+<!-- ha-marketplace:exclude-end -->
 
-Locks and covers remain read-only unless their controls are explicitly enabled in your service account. Scripts can perform broader actions in your home; select and enable controls with care. The Relay dashboard exposes selected entities rather than the full Home Assistant interface.
+## Choose your entities
 
-To revoke a connection key or manage your Relay connection, use your myhomeassistant.top account. See the [Relay guide](https://myhomeassistant.top/relay-guide) for support and current product information.
+1. If setup doesn't open automatically, go to **Settings → Devices & services → Add integration** and select **My Home Assistant Relay**.
+2. Select **Choose entities in this integration**. Paste your Relay token into **Private connection key**.
+3. Pick your entities and finish setup. Open your [Relay dashboard](https://myhomeassistant.top/my-home) to see the first update.
 
-## License
+Change your selection in the integration's options. If you're switching from a Relay automation or YAML package, disable it first. Use one client per connection.
 
-MIT. This independent integration is not affiliated with Home Assistant or Nabu Casa.
+## Plans
+
+| | Free | Standard | Large |
+|---|---:|---:|---:|
+| Annual price (USD) | $0 | $60 | $108 |
+| Entities | 5 | 100 | 200 |
+| Scheduled updates and action checks | 60 sec | 15 sec | 10 sec |
+| Sensor history | 24 hours | 7 days | 7 days |
+| Extra dashboard users | 0 | 1 | 4 |
+
+Paid plans include a personal subdomain and outage and recovery emails. They renew annually. [Compare plans](https://myhomeassistant.top/plans) · [See a Standard dashboard with sample data](https://raw.githubusercontent.com/s2kta4/myhomeassistant-relay/main/assets/standard.png)
+
+## What leaves your home
+
+Home Assistant connects to myhomeassistant.top over outbound HTTPS. For selected entities, Relay sends the ID, state, display name, area, unit, change or trigger time and supported features when available. The service stores readings for the history period above. Your Home Assistant history database, camera feeds and automation definitions stay at home.
+
+Selecting a lock or cover can enable supported remote controls for the owner once Home Assistant confirms the selection. Only share devices and scripts you want to operate remotely. Uncollected requests expire after five minutes.
+
+Relay provides a dashboard for selected entities. [Full Proxy](https://myhomeassistant.top/proxy) is a separate service for access to the full Home Assistant interface.
+
+## Troubleshooting
+
+- **Invalid key or token** — Copy the current token for this connection and use Home Assistant's reauthentication prompt. Keep the token private.
+- **Already configured** — Open the existing integration's options to change your selection.
+- **Entity limit** — Select at least one entity and stay within your plan's limit.
+- **Stale readings or requests to wait** — Check outbound internet access and the last update time. Check for a second Relay client using the same connection before retrying.
+
+[Account and billing support](https://myhomeassistant.top/support) · [Report an integration bug](https://github.com/s2kta4/myhomeassistant-relay/issues)
+
+<!-- ha-marketplace:exclude-start -->
+
+If Relay helps you access your home, a GitHub star helps others discover it.
+
+<!-- ha-marketplace:exclude-end -->
+
+MIT licensed. MyHomeAssistant.top is an independent service unaffiliated with Home Assistant or Nabu Casa.
